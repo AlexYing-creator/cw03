@@ -3,13 +3,42 @@
 #include <string.h>
 
 #define MAX_LINE_LEN 1000
+#define FILE_1_PATH "file_1.txt"
+#define FILE_2_PATH "file_2.txt"
 
-int compare_files(  FILE *file_1, FILE *file_2, 
-                    char *line_1, char *line_2, int *line_number )
+int compare_files( FILE *file_1, FILE *file_2,
+                   char *line_1, char *line_2, int *line_number )
 {
-    // TODO: write your code here
-}
+    int current_line = 1;
+    char *res1, *res2;
 
+    while (1) {
+        res1 = fgets(line_1, MAX_LINE_LEN, file_1);
+        res2 = fgets(line_2, MAX_LINE_LEN, file_2);
+
+        if (res1 == NULL && res2 == NULL) {
+            return 0;
+        }
+
+        if (res1 == NULL) {
+            line_1[0] = '\0';
+            *line_number = current_line;
+            return 1;
+        }
+        if (res2 == NULL) {
+            line_2[0] = '\0';
+            *line_number = current_line;
+            return 1;
+        }
+
+        if (strcmp(line_1, line_2) != 0) {
+            *line_number = current_line;
+            return 1;
+        }
+
+        current_line++;
+    }
+}
 // DO NOT change the code below
 #ifndef ___TEST___
 int main()
